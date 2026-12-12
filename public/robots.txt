@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maree-revision.vercel.app/sitemap.xml

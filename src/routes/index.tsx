@@ -498,6 +498,14 @@ function Home() {
   }, []);
 
   useEffect(() => {
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        setStorageWarning("Le mode hors ligne n’est pas disponible sur ce navigateur.");
+      });
+    }
+  }, []);
+
+  useEffect(() => {
     const saved = readSavedProgress();
     const savedSession = readSavedSession();
     setProgress(saved.value);
@@ -746,7 +754,7 @@ function Home() {
         >
           <div className="startup-splash-content">
             <div className="brand-mark startup-splash-mark" aria-hidden="true">
-              <Compass size={25} strokeWidth={1.7} />
+              <img src="/maree-logo.svg" alt="" width="52" height="52" />
             </div>
             <div className="startup-splash-name">Marée</div>
             <div className="startup-splash-credit">Made by Sylvain Lecoeuvre</div>
@@ -763,7 +771,7 @@ function Home() {
       <aside className="sidebar" data-open={mobileMenuOpen}>
         <div className="brand-lockup">
           <div className="brand-mark" aria-hidden="true">
-            <Compass size={21} strokeWidth={1.8} />
+            <img src="/maree-logo.svg" alt="" width="38" height="38" />
           </div>
           <div>
             <div className="brand-name">Marée</div>
@@ -1373,6 +1381,14 @@ function Home() {
             </section>
           )}
         </main>
+        <footer className="app-footer">
+          <span>© 2026 Marée · Made by Sylvain Lecoeuvre</span>
+          <nav aria-label="Informations légales">
+            <a href="/confidentialite">Confidentialité</a>
+            <a href="/cookies">Cookies</a>
+            <a href="/mentions-legales">Mentions légales</a>
+          </nav>
+        </footer>
       </div>
     </div>
   );
@@ -1406,7 +1422,9 @@ function Dashboard({
             </button>
           </div>
         </div>
-        <div className="hero-visual" aria-hidden="true"><Compass size={62} strokeWidth={1.1} /></div>
+        <div className="hero-visual" aria-hidden="true">
+          <img src="/maree-logo.svg" alt="" />
+        </div>
       </div>
       <div className="stats-grid">
         <StatCard label="Progression" value={`${percent}%`} />

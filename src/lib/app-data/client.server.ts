@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      // Invalid or unavailable preview identity uses the same anonymous fallback.
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }

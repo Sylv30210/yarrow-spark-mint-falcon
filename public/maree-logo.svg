@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title description">
+  <title id="title">Marée</title>
+  <desc id="description">Marée — révision de la Méditerranée médiévale. Made by Sylvain Lecoeuvre.</desc>
+  <rect x="14" y="15" width="160" height="160" rx="42" fill="#326879"/>
+  <circle cx="94" cy="87" r="48" fill="#f7f0dc" stroke="#d7b76b" stroke-width="3"/>
+  <path d="m94 44 10 34-10-6-10 6zm43 43-34 10 6-10-6-10zm-43 43-10-34 10 6 10-6zm-43-43 34-10-6 10 6 10z" fill="#173748"/>
+  <circle cx="94" cy="87" r="5" fill="#d7b76b"/>
+  <path d="M43 143c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0" fill="none" stroke="#f7f0dc" stroke-linecap="round" stroke-width="5"/>
+  <text x="211" y="106" fill="#173748" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700" letter-spacing="-2">Marée</text>
+  <path d="M215 126h302" stroke="#d7b76b" stroke-width="2"/>
+  <text x="216" y="157" fill="#326879" font-family="Arial, sans-serif" font-size="18" letter-spacing="2">MÉDITERRANÉE MÉDIÉVALE</text>
+  <text x="744" y="157" fill="#647574" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" text-anchor="end">Made by Sylvain Lecoeuvre</text>
+</svg>

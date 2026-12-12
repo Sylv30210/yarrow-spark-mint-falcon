@@ -112,6 +112,108 @@ textarea:focus-visible {
   min-height: 100vh;
 }
 
+.app-footer {
+  display: flex;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 18px clamp(20px, 4vw, 56px);
+  font-size: 12px;
+}
+
+.app-footer nav {
+  display: flex;
+  gap: 18px;
+}
+
+.app-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-visual img {
+  width: 138px;
+  height: 138px;
+  object-fit: contain;
+  border-radius: 34px;
+  box-shadow: var(--shadow);
+}
+
+.legal-page {
+  min-height: 100vh;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  background: var(--page);
+  padding: 48px 20px 72px;
+}
+
+.legal-back {
+  width: min(760px, 100%);
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.legal-card {
+  width: min(760px, 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.legal-card h1 {
+  margin: 8px 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.05;
+}
+
+.legal-card h2 {
+  margin: 28px 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.legal-card p,
+.legal-card li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.legal-card ul {
+  padding-left: 20px;
+}
+
+.legal-date {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 12px;
+}
+
+.legal-not-found {
+  text-align: center;
+}
+
+.legal-not-found .button {
+  display: inline-flex;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
 .startup-splash {
   position: fixed;
   z-index: 100;
@@ -1665,6 +1767,18 @@ input[type="text"] {
 
   .content-wrap {
     padding: 25px 16px 50px;
+  }
+
+  .app-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 16px 28px;
+  }
+
+  .app-footer nav {
+    flex-wrap: wrap;
+    gap: 12px 18px;
   }
 
   .page-heading {
