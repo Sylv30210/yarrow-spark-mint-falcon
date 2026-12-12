@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Méditerranée Médiévale — Révision Interactive",
+      "hasCanvas": false,
+      "bodyTextLen": 734,
+      "bodyTextHash": "fcd6f4f99b050f0688f87312ff3e1cce7dbbc3a827c49b420b71f01ca0c97198",
+      "bodyTextPrefix": "HISTOIRE · SECONDE Méditerranée 2NDE PRINCIPAL Tableau de bord C",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Méditerranée Médiévale — Révision Interactive",
+      "hasCanvas": false,
+      "bodyTextLen": 768,
+      "bodyTextHash": "442371d6f67dda260000b85840113470d3337f2ccb8d27f561b1cb9d8501aed5",
+      "bodyTextPrefix": "Menu Méditerranée Médiévale Thème HISTOIRE · SECONDE Méditerrané",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per /workspace/.grok/skills/og/SKILL.md."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
