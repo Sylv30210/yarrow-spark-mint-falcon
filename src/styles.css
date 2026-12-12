@@ -1724,8 +1724,28 @@ input[type="text"] {
   .sidebar {
     width: min(300px, calc(100vw - 56px));
     box-shadow: var(--shadow);
+    padding-top: calc(22px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
     transform: translateX(-105%);
     transition: transform 200ms ease;
+  }
+
+  .brand-lockup {
+    flex: 0 0 auto;
+  }
+
+  .sidebar nav {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+
+  .sidebar-bottom {
+    flex: 0 0 auto;
+    margin-top: 12px;
   }
 
   .sidebar[data-open="true"] {
