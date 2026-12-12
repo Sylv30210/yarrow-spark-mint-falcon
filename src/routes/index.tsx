@@ -84,6 +84,7 @@ type StudySession = {
 };
 
 const STORAGE_KEY = "maree-revision-v1";
+const ACTIVE_SESSION_STORAGE_KEY = "maree-active-session-v1";
 const initialProgress: SavedProgress = {
   version: 1,
   theme: "light",
@@ -253,6 +254,120 @@ function readSavedProgress(): { value: SavedProgress; canPersist: boolean; warni
   }
 }
 
+function readSavedSession(): { value: StudySession | null; warning: string | null } {
+  try {
+    const raw = window.localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+    if (!raw) return { value: null, warning: null };
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed) || parsed.version !== 1 || !isRecord(parsed.session)) {
+      return {
+        value: null,
+        warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+      };
+    }
+
+    const saved = parsed.session;
+    if (
+      typeof saved.id !== "string" ||
+      !isStudyMode(saved.mode) ||
+      !Array.isArray(saved.questions) ||
+      saved.questions.length !== modeDetails[saved.mode].count ||
+      !isRecord(saved.answers) ||
+      !Number.isInteger(saved.index) ||
+      (saved.index as number) < 0 ||
+      (saved.index as number) >= saved.questions.length ||
+      typeof saved.startedAt !== "number" ||
+      !Number.isFinite(saved.startedAt) ||
+      (saved.phase !== "active" && saved.phase !== "result") ||
+      !(saved.deadline === null || (typeof saved.deadline === "number" && Number.isFinite(saved.deadline)))
+    ) {
+      return {
+        value: null,
+        warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+      };
+    }
+
+    const questions: QuizQuestion[] = [];
+    for (const savedQuestion of saved.questions) {
+      if (!isRecord(savedQuestion) || typeof savedQuestion.id !== "string") {
+        return {
+          value: null,
+          warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+        };
+      }
+      const question = quizQuestions.find((item) => item.id === savedQuestion.id);
+      if (!question || questions.some((item) => item.id === question.id)) {
+        return {
+          value: null,
+          warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+        };
+      }
+      if (question.options) {
+        if (
+          !Array.isArray(savedQuestion.options) ||
+          savedQuestion.options.length !== question.options.length ||
+          !savedQuestion.options.every(
+            (option): option is string => typeof option === "string" && question.options?.includes(option) === true,
+          ) ||
+          new Set(savedQuestion.options).size !== question.options.length
+        ) {
+          return {
+            value: null,
+            warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+          };
+        }
+        questions.push({ ...question, options: savedQuestion.options });
+      } else {
+        questions.push(question);
+      }
+    }
+
+    const questionIds = new Set(questions.map((question) => question.id));
+    const answers: Record<string, SessionAnswer> = {};
+    for (const [questionId, answer] of Object.entries(saved.answers)) {
+      const question = questions.find((item) => item.id === questionId);
+      if (
+        !question ||
+        !isRecord(answer) ||
+        typeof answer.value !== "string" ||
+        typeof answer.correct !== "boolean" ||
+        (answer.value === "" && answer.correct)
+      ) {
+        return {
+          value: null,
+          warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+        };
+      }
+      answers[questionId] = { value: answer.value, correct: answer.correct };
+    }
+    if (Object.keys(answers).some((questionId) => !questionIds.has(questionId))) {
+      return {
+        value: null,
+        warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+      };
+    }
+
+    return {
+      value: {
+        id: saved.id,
+        mode: saved.mode,
+        questions,
+        answers,
+        index: saved.index as number,
+        startedAt: saved.startedAt,
+        deadline: saved.deadline as number | null,
+        phase: saved.phase,
+      },
+      warning: null,
+    };
+  } catch {
+    return {
+      value: null,
+      warning: "La session en cours n’a pas pu être restaurée. Tes résultats enregistrés restent disponibles.",
+    };
+  }
+}
+
 function shuffle<T>(items: T[]): T[] {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
@@ -275,7 +390,7 @@ function cleanAnswer(value: string) {
 function answerIsCorrect(question: QuizQuestion, value: string) {
   const given = cleanAnswer(value);
   if (!given) return false;
-  const accepted = question.accepted ?? [question.answer];
+  const accepted = [question.answer, ...(question.accepted ?? [])];
   return accepted.some((answer) => cleanAnswer(answer) === given);
 }
 
@@ -368,9 +483,14 @@ function Home() {
 
   useEffect(() => {
     const saved = readSavedProgress();
+    const savedSession = readSavedSession();
     setProgress(saved.value);
     setCanPersist(saved.canPersist);
-    setStorageWarning(saved.warning);
+    setStorageWarning(saved.warning ?? savedSession.warning);
+    if (savedSession.value) {
+      setSession(savedSession.value);
+      setView(savedSession.value.mode);
+    }
     setReady(true);
   }, []);
 
@@ -383,6 +503,23 @@ function Home() {
       setStorageWarning("Le navigateur a refusé la sauvegarde. Tes changements restent en mémoire jusqu’à la fermeture de cette page.");
     }
   }, [progress, ready, canPersist]);
+
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      if (session) {
+        window.localStorage.setItem(
+          ACTIVE_SESSION_STORAGE_KEY,
+          JSON.stringify({ version: 1, session }),
+        );
+      } else {
+        window.localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+      }
+    } catch {
+      setCanPersist(false);
+      setStorageWarning("La session en cours ne peut pas être sauvegardée. Tes réponses restent disponibles jusqu’à la fermeture de cette page.");
+    }
+  }, [session, ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -598,11 +735,11 @@ function Home() {
             <Compass size={21} strokeWidth={1.8} />
           </div>
           <div>
-            <div className="brand-name">Maree</div>
+            <div className="brand-name">Marée</div>
             <div className="brand-caption">Histoire · Seconde</div>
           </div>
         </div>
-        <nav aria-label="Navigation principale">
+        <nav id="primary-navigation" aria-label="Navigation principale">
           {navGroups.map((group) => (
             <div key={group.label}>
               <div className="side-label">{group.label}</div>
@@ -641,11 +778,12 @@ function Home() {
             className="icon-button menu-toggle"
             aria-label="Ouvrir le menu"
             aria-expanded={mobileMenuOpen}
+            aria-controls="primary-navigation"
             onClick={() => setMobileMenuOpen(true)}
           >
             <Menu size={19} />
           </button>
-          <div className="breadcrumbs">Maree <span aria-hidden="true">/</span> {viewTitles[view]}</div>
+          <div className="breadcrumbs">Marée <span aria-hidden="true">/</span> {viewTitles[view]}</div>
           <div className="topbar-actions">
             <button
               className="icon-button"
@@ -1032,23 +1170,9 @@ function Home() {
                         <ArrowLeft size={15} /> {session.index === 0 ? "Quitter la série" : "Précédente"}
                       </button>
                       {session.mode === "exam" && !activeAnswer ? (
-                        <button className="button ghost" onClick={() => {
-                          const question = activeQuestion!;
-                          setSession((current) => current
-                            ? { ...current, answers: { ...current.answers, [question.id]: { value: "", correct: false } } }
-                            : current);
-                          setProgress((current) => ({
-                            ...current,
-                            topicStats: {
-                              ...current.topicStats,
-                              [activeQuestion!.topic]: {
-                                total: current.topicStats[activeQuestion!.topic].total + 1,
-                                correct: current.topicStats[activeQuestion!.topic].correct,
-                              },
-                            },
-                          }));
-                        }}>
-                          Passer <ArrowRight size={15} />
+                        <button className="button ghost" onClick={nextQuestion}>
+                          {session.index === session.questions.length - 1 ? "Terminer" : "Passer"}
+                          <ArrowRight size={15} />
                         </button>
                       ) : (
                         <button className="button" disabled={!activeAnswer} onClick={nextQuestion}>
@@ -1099,6 +1223,20 @@ function Home() {
                   <span className="legend-item"><i className="legend-dot rust" /> Empire byzantin</span>
                   <span className="legend-item"><i className="legend-dot contact" /> Espaces de contact</span>
                 </div>
+                <label className="map-place-picker">
+                  <span>Choisir un lieu</span>
+                  <select
+                    value={selectedPlace.id}
+                    onChange={(event) => {
+                      const place = mapPlaces.find((item) => item.id === event.target.value);
+                      if (place) setSelectedPlace(place);
+                    }}
+                  >
+                    {mapPlaces.map((place) => (
+                      <option key={place.id} value={place.id}>{place.name} — {place.region}</option>
+                    ))}
+                  </select>
+                </label>
                 <div className="geo-map" role="group" aria-label="Carte schématique des lieux méditerranéens du chapitre">
                   <span className="map-latitude" style={{ top: "7%" }}>47° N</span>
                   <span className="map-latitude" style={{ top: "31%" }}>40° N</span>

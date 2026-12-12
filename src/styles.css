@@ -179,7 +179,7 @@ textarea:focus-visible {
 
 .nav-button {
   display: flex;
-  min-height: 42px;
+  min-height: 44px;
   align-items: center;
   gap: 11px;
   border: 0;
@@ -273,8 +273,8 @@ textarea:focus-visible {
 
 .icon-button {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -516,7 +516,7 @@ h1,
 }
 
 .button.small {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 12px;
   font-size: 12px;
 }
@@ -686,7 +686,7 @@ h1,
 
 .tab-button,
 .filter-button {
-  min-height: 38px;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -766,7 +766,7 @@ h1,
 }
 
 .term-chip {
-  min-height: 32px;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -1223,6 +1223,26 @@ input[type="text"] {
   margin-bottom: 13px;
 }
 
+.map-place-picker {
+  display: grid;
+  max-width: 440px;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.map-place-picker select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 12px;
+}
+
 .legend-item {
   display: inline-flex;
   align-items: center;
@@ -1536,7 +1556,7 @@ input[type="text"] {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .sidebar {
     width: min(300px, calc(100vw - 56px));
     box-shadow: var(--shadow);

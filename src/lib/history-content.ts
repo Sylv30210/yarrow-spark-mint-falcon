@@ -256,7 +256,7 @@ export const quizQuestions: QuizQuestion[] = [
   qcm("q08", "civilisations", 1, "Qui est considéré comme le successeur de Mahomet ?", "Le calife", ["Le basileus", "Le pape", "Le doge"], "Le calife est investi d’une autorité politique et religieuse."),
   vf("q09", "civilisations", 1, "Les sunnites et les chiites sont deux courants de l’islam.", true, "Le cours rappelle que le monde musulman connaît des divisions religieuses."),
   short("q10", "civilisations", 1, "Quelles sont les deux villes saintes citées pour l’islam ?", "La Mecque et Médine", ["la mecque et medine", "la mecque medine", "mecca et medina"], "La Mecque et Médine sont les deux centres religieux mentionnés dans le cours."),
-  qcm("q11", "civilisations", 2, "Quelle dynastie gouverne le califat entre 750 et 1258 ?", "Les Abbassides", ["Les Fatimides", "Les Omeyyades de Cordoue", "Les Ayyoubides"], "Le califat abbasside perd progressivement du pouvoir au profit d’autres dynasties."),
+  qcm("q11", "civilisations", 2, "Quelle dynastie gouverne le califat abbasside entre 750 et 1258 ?", "Les Abbassides", ["Les Fatimides", "Les Omeyyades de Cordoue", "Les Ayyoubides"], "Le califat abbasside perd progressivement du pouvoir au profit d’autres dynasties."),
   qcm("q12", "civilisations", 2, "Quel califat rival se trouve en Égypte ?", "Le califat fatimide", ["Le califat abbasside", "L’Empire byzantin", "Le royaume de Grenade"], "Les Fatimides établissent un califat concurrent en Égypte."),
   vf("q13", "civilisations", 2, "Le monde musulman médiéval est politiquement unifié sous un seul calife.", false, "Plusieurs dynasties et califats se concurrencent."),
   qcm("q14", "civilisations", 2, "Quelles influences le monde musulman intègre-t-il, selon le cours ?", "Grecs, Indiens et Perses", ["Uniquement romaines", "Vikings et celtes", "Aucune influence extérieure"], "Le cours souligne ses héritages grecs, indiens et perses."),
@@ -324,7 +324,7 @@ export const quizQuestions: QuizQuestion[] = [
 ];
 
 export const timelineEvents: TimelineEvent[] = [
-  { date: "IVe siècle", year: 350, title: "Partition de l’Empire romain", detail: "L’Empire romain d’Orient est à l’origine de l’Empire byzantin, centré ensuite sur Constantinople.", topic: "civilisations" },
+  { date: "IVe siècle", year: 395, title: "Partition de l’Empire romain", detail: "L’Empire romain d’Orient est à l’origine de l’Empire byzantin, centré ensuite sur Constantinople.", topic: "civilisations" },
   { date: "570–632", year: 570, title: "Mahomet", detail: "La prédication de Mahomet marque l’émergence de l’islam et précède les conquêtes musulmanes.", topic: "civilisations" },
   { date: "750–1258", year: 750, title: "Califat abbasside", detail: "Le califat abbasside perd progressivement de son pouvoir au profit de dynasties concurrentes.", topic: "civilisations" },
   { date: "1054", year: 1054, title: "Schisme entre Rome et Constantinople", detail: "La séparation entre les Églises d’Occident et d’Orient s’affirme ; les chrétiens orientaux sont orthodoxes.", topic: "civilisations" },
