@@ -753,9 +753,13 @@ function Home() {
           aria-label="Marée, Made by Sylvain Lecoeuvre"
         >
           <div className="startup-splash-content">
-            <div className="brand-mark startup-splash-mark" aria-hidden="true">
-              <img src="/maree-logo.svg" alt="" width="52" height="52" />
-            </div>
+            <img
+              className="brand-mark-image startup-splash-mark"
+              src="/icon-192.png"
+              alt=""
+              width="52"
+              height="52"
+            />
             <div className="startup-splash-name">Marée</div>
             <div className="startup-splash-credit">Made by Sylvain Lecoeuvre</div>
           </div>
@@ -770,9 +774,13 @@ function Home() {
       )}
       <aside className="sidebar" data-open={mobileMenuOpen}>
         <div className="brand-lockup">
-          <div className="brand-mark" aria-hidden="true">
-            <img src="/maree-logo.svg" alt="" width="38" height="38" />
-          </div>
+          <img
+            className="brand-mark-image"
+            src="/icon-192.png"
+            alt=""
+            width="38"
+            height="38"
+          />
           <div>
             <div className="brand-name">Marée</div>
             <div className="brand-caption">Histoire · Seconde</div>
@@ -1423,7 +1431,7 @@ function Dashboard({
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
-          <img src="/maree-logo.svg" alt="" />
+          <img src="/icon-192.png" alt="" />
         </div>
       </div>
       <div className="stats-grid">
