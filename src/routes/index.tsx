@@ -456,6 +456,8 @@ function modeForView(view: ViewId): StudyMode | null {
 }
 
 function Home() {
+  const [splashVisible, setSplashVisible] = useState(true);
+  const [splashLeaving, setSplashLeaving] = useState(false);
   const [view, setView] = useState<ViewId>("dashboard");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [courseIndex, setCourseIndex] = useState(0);
@@ -480,6 +482,20 @@ function Home() {
   const activeSessionId = session?.id;
   const activeSessionPhase = session?.phase;
   const activeDeadline = session?.deadline;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSplashVisible(false);
+      return;
+    }
+
+    const leaveTimer = window.setTimeout(() => setSplashLeaving(true), 1450);
+    const removeTimer = window.setTimeout(() => setSplashVisible(false), 1800);
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
 
   useEffect(() => {
     const saved = readSavedProgress();
@@ -722,6 +738,21 @@ function Home() {
 
   return (
     <div className="app-shell">
+      {splashVisible && (
+        <div
+          className={`startup-splash${splashLeaving ? " is-leaving" : ""}`}
+          role="status"
+          aria-label="Marée, Made by Sylvain Lecoeuvre"
+        >
+          <div className="startup-splash-content">
+            <div className="brand-mark startup-splash-mark" aria-hidden="true">
+              <Compass size={25} strokeWidth={1.7} />
+            </div>
+            <div className="startup-splash-name">Marée</div>
+            <div className="startup-splash-credit">Made by Sylvain Lecoeuvre</div>
+          </div>
+        </div>
+      )}
       {mobileMenuOpen && (
         <button
           className="sidebar-backdrop"
