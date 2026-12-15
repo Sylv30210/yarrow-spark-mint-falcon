@@ -1769,8 +1769,8 @@ input[type="text"] {
   }
 
   .topbar {
-    height: 58px;
-    padding: 0 16px;
+    height: calc(58px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 16px 0;
   }
 
   .breadcrumbs {
