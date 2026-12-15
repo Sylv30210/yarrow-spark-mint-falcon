@@ -557,6 +557,17 @@ function Home() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = progress.theme;
+    const darkTheme = progress.theme === "dark";
+    const themeColor = darkTheme ? "#171d20" : "#f4f3ef";
+    const statusBarStyle = darkTheme ? "black-translucent" : "default";
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+      meta.content = themeColor;
+    });
+    document
+      .querySelectorAll<HTMLMetaElement>('meta[name="apple-mobile-web-app-status-bar-style"]')
+      .forEach((meta) => {
+        meta.content = statusBarStyle;
+      });
   }, [progress.theme]);
 
   useEffect(() => {
